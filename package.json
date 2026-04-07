@@ -1,0 +1,13 @@
+{
+  "name": "az-portfolio",
+  "version": "1.0.0",
+  "description": "High-end luxury portfolio for AZ.STUDIO",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [],
+  "author": "AZ.STUDIO",
+  "license": "ISC"
+}
