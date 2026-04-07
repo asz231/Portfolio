@@ -1,13 +1,18 @@
 {
-  "name": "az-portfolio",
+  "name": "az-engineering-portfolio",
   "version": "1.0.0",
-  "description": "High-end luxury portfolio for AZ.STUDIO",
+  "description": "Professional Engineering Portfolio for Aya Zahran",
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",
-    "dev": "npx serve ."
+    "dev": "npx serve .",
+    "build": "echo 'No build step required for static site'"
   },
-  "keywords": [],
-  "author": "AZ.STUDIO",
+  "keywords": [
+    "portfolio",
+    "engineering",
+    "systems"
+  ],
+  "author": "Aya Zahran",
   "license": "ISC"
 }
