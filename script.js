@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Form Submission Handling (Supabase Integration)
     const contactForm = document.getElementById('portfolio-contact');
-    if (contactForm && typeof supabase !== 'undefined') {
+    if (contactForm && typeof supabaseClient !== 'undefined') {
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = contactForm.querySelector('button');
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.style.opacity = '0.7';
 
             try {
-                const { error } = await supabase
+                const { error } = await supabaseClient
                     .from('contacts')
                     .insert([{ name, email, message }]);
 
