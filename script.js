@@ -32,48 +32,35 @@ document.addEventListener('DOMContentLoaded', () => {
         heroBg.style.transform = `scale(1.1) translateY(${offset * 0.4}px)`;
     });
 
-    // Form Submission Handling (Supabase Integration)
+    // Form Submission Handling (Direct WhatsApp Integration)
     const contactForm = document.getElementById('portfolio-contact');
-    if (contactForm && typeof supabaseClient !== 'undefined') {
-        contactForm.addEventListener('submit', async (e) => {
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const btn = contactForm.querySelector('button');
             const originalText = btn.innerText;
-            
-            // Get form values
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
 
-            btn.innerText = 'جاري الإرسال...';
-            btn.style.opacity = '0.7';
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
 
-            try {
-                const { error } = await supabaseClient
-                    .from('contacts')
-                    .insert([{ name, email, message }]);
+            const whatsappNumber = '970594048248';
+            const text = `مرحباً آية، لدي طلب مشروع جديد عبر موقعك:\n\nالاسم: ${name}\nالبريد الإلكتروني: ${email}\nتفاصيل المشروع:\n${message}`;
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 
-                if (error) throw error;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-                // Success State
-                btn.innerText = 'تم الإرسال بنجاح!';
-                btn.style.background = '#00f2ff';
-                btn.style.color = '#050505';
-                contactForm.reset();
+            btn.innerText = 'تم فتح واتساب لإرسال الطلب!';
+            btn.style.background = '#25D366';
+            btn.style.color = '#ffffff';
+            contactForm.reset();
 
-            } catch (err) {
-                console.error('Error submitting form:', err);
-                btn.innerText = 'خطأ في الإرسال!';
-                btn.style.background = '#ff4b2b';
-                btn.style.color = '#fff';
-            } finally {
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.style.background = '#fff';
-                    btn.style.color = '#050505';
-                    btn.style.opacity = '1';
-                }, 3000);
-            }
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = '';
+                btn.style.color = '';
+                btn.style.opacity = '1';
+            }, 3000);
         });
     }
 
