@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         heroBg.style.transform = `scale(1.1) translateY(${offset * 0.4}px)`;
     });
 
-    // Form Submission Handling (Email via FormSubmit)
+    // Form Submission Handling (Email via Web3Forms)
     const contactForm = document.getElementById('portfolio-contact');
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
@@ -49,22 +49,24 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.disabled = true;
 
             try {
-                const response = await fetch('https://formsubmit.co/ajax/aya2008zahran@gmail.com', {
+                const response = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
                     body: JSON.stringify({
+                        access_key: '78d3d4b4-c7ad-43df-be98-15d1ba856654',
                         name,
                         email,
                         message,
-                        _subject: `طلب مشروع جديد من ${name}`
+                        subject: `طلب مشروع جديد من ${name}`,
+                        from_name: 'AZ.ENGINEERING Portfolio'
                     })
                 });
 
                 const result = await response.json();
-                if (!response.ok || result.success === 'false') {
+                if (!response.ok || !result.success) {
                     throw new Error(result.message || 'Failed to send');
                 }
 
