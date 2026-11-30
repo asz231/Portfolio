@@ -14,8 +14,13 @@
     <header id="header">
         <div class="container">
             <nav>
-                <div class="logo brand">AZ.ENGINEERING</div>
-                <ul class="nav-links">
+                <a href="#hero" class="logo brand">AZ.ENGINEERING</a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                <ul class="nav-links" id="nav-links">
                     <li><a href="#hero">الرئيسية</a></li>
                     <li><a href="#experience">الخبرات</a></li>
                     <li><a href="#portfolio">أعمالي</a></li>
@@ -27,7 +32,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="hero" class="hero">
+    <section id="hero" class="hero section-glow">
         <div class="hero-bg" id="hero-bg"></div>
         <div class="container hero-content">
             <h1 class="reveal">نهندس المستقبل <br> <span style="color: var(--accent-primary)">برؤية إبداعية.</span></h1>
@@ -40,7 +45,7 @@
     </section>
 
     <!-- Professional Experience -->
-    <section id="experience" class="section-padding">
+    <section id="experience" class="section-padding section-glow-left" style="background: var(--bg-alternate)">
         <div class="container">
             <div class="title-reveal reveal">
                 <h2 style="font-size: 3.5rem; margin-bottom: 4rem;">الخبرات</h2>
@@ -74,47 +79,67 @@
             
             <div class="portfolio-grid">
                 <!-- Project 1: Fashion Store -->
-                <a href="https://aya2008zahran-debug.github.io/Online-Fashion-Store/" target="_blank" class="project-card reveal">
+                <a href="javascript:void(0)" class="project-card reveal" data-project-id="fashion">
                     <img src="fashion.png" alt="Fashion Store" class="project-img">
                     <div class="project-overlay">
                         <h3>متجر أزياء إلكتروني</h3>
                         <p>E-Commerce | Premium UX</p>
+                        <div class="project-action-btn">
+                            <span>عرض دراسة الحالة</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- Project 2: Booking Portal -->
-                <a href="https://aya2008zahran-debug.github.io/Online-Booking-Portal/" target="_blank" class="project-card reveal">
+                <a href="javascript:void(0)" class="project-card reveal" data-project-id="booking">
                     <img src="booking.png" alt="Booking Portal" class="project-img">
                     <div class="project-overlay">
                         <h3>بوابة حجز طبية</h3>
                         <p>Healthcare | App Systems</p>
+                        <div class="project-action-btn">
+                            <span>عرض دراسة الحالة</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- Project 3: PM Platform -->
-                <a href="https://aya2008zahran-debug.github.io/Project-Management-Platform/" target="_blank" class="project-card reveal">
+                <a href="javascript:void(0)" class="project-card reveal" data-project-id="pm">
                     <img src="pm.png" alt="PM Platform" class="project-img">
                     <div class="project-overlay">
                         <h3>منصة إدارة المشاريع</h3>
                         <p>SaaS Design | System Productivity</p>
+                        <div class="project-action-btn">
+                            <span>عرض دراسة الحالة</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- Project 4: Educational Platform -->
-                <a href="https://aya2008zahran-debug.github.io/Educational-Platform-for-Children/" target="_blank" class="project-card reveal">
+                <a href="javascript:void(0)" class="project-card reveal" data-project-id="edu">
                     <img src="edu.png" alt="Edu Platform" class="project-img">
                     <div class="project-overlay">
                         <h3>منصة تعليم الأطفال</h3>
                         <p>Interactive Edu | Child UX</p>
+                        <div class="project-action-btn">
+                            <span>عرض دراسة الحالة</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- Project 5: Social Networking (Orbit) -->
-                <a href="https://aya2008zahran-debug.github.io/Mini-social-networking-site/" target="_blank" class="project-card reveal">
+                <a href="javascript:void(0)" class="project-card reveal" data-project-id="social">
                     <img src="social.png" alt="Social Site" class="project-img">
                     <div class="project-overlay">
                         <h3>موقع تواصل اجتماعي</h3>
                         <p>Social System | Orbit Main View</p>
+                        <div class="project-action-btn">
+                            <span>عرض دراسة الحالة</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
                     </div>
                 </a>
             </div>
@@ -122,7 +147,7 @@
     </section>
 
     <!-- Tech Stack -->
-    <section id="tech" class="section-padding">
+    <section id="tech" class="section-padding section-glow">
         <div class="container">
             <h2 style="text-align: center; margin-bottom: 5rem; font-size: 3rem;" class="reveal">الترسانة التقنية</h2>
             <div class="tech-grid reveal">
@@ -147,7 +172,7 @@
     </section>
 
     <!-- Contact Hub -->
-    <section id="contact" class="section-padding" style="background: var(--surface-color)">
+    <section id="contact" class="section-padding section-glow-left" style="background: var(--bg-alternate)">
         <div class="container">
             <div class="contact-wrapper">
                 <div class="contact-info reveal">
@@ -172,11 +197,11 @@
                             </a>
                         </div>
                         <div class="contact-item">
-                            <a href="https://wa.me/" target="_blank" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 1.5rem;">
+                            <a href="https://wa.me/970594048248" target="_blank" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 1.5rem;">
                                 <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
                                 <div>
                                     <span style="display: block; color: var(--text-muted); font-size: 0.9rem;">تواصل عبر واتساب</span>
-                                    <strong>أضف رقمك هنا</strong>
+                                    <strong>+970 594 048 248</strong>
                                 </div>
                             </a>
                         </div>
@@ -206,10 +231,10 @@
 
     <!-- Footer -->
     <footer style="padding: 4rem 0; border-top: 1px solid var(--glass-border)">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center; color: var(--text-muted);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); flex-wrap: wrap; gap: 2rem;">
             <div class="logo brand" style="font-size: 1.2rem;">AZ.ENGINEERING</div>
             <div class="social-links" style="display: flex; gap: 2rem;">
-                <a href="https://wa.me/" target="_blank" style="color: var(--text-muted); transition: color 0.3s;" onmouseover="this.style.color='#25D366'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://wa.me/970594048248" target="_blank" style="color: var(--text-muted); transition: color 0.3s;" onmouseover="this.style.color='#25D366'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-whatsapp"></i></a>
                 <a href="https://www.linkedin.com/in/aya-zahran-b3714b2b8" target="_blank" style="color: var(--text-muted);"><i class="fa-brands fa-linkedin"></i></a>
                 <a href="https://github.com/aya2008zahran-debug" target="_blank" style="color: var(--text-muted);"><i class="fa-brands fa-github"></i></a>
             </div>
@@ -217,8 +242,61 @@
         </div>
     </footer>
 
+    <!-- Case Study Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-wrapper">
+            <button class="modal-close" id="modal-close" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-banner">
+                <img src="" alt="" id="modal-img">
+            </div>
+            <div class="modal-body">
+                <div class="modal-main">
+                    <h2 id="modal-title">عنوان المشروع</h2>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fa-solid fa-circle-info"></i> عن المشروع</h3>
+                        <p id="modal-overview">نبذة عن المشروع...</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fa-solid fa-bullseye"></i> التحدي / الهدف</h3>
+                        <p id="modal-challenge">شرح التحدي والمشكلة...</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fa-solid fa-gears"></i> الحل الهندسي والتصميمي</h3>
+                        <p id="modal-solution">شرح الحل النهائي...</p>
+                    </div>
+                </div>
+                
+                <div class="modal-sidebar">
+                    <div class="sidebar-group">
+                        <h4>الخدمة / الدور</h4>
+                        <p id="modal-role">تطوير واجهات | UI/UX</p>
+                    </div>
+                    <div class="sidebar-group">
+                        <h4>الترسانة التقنية</h4>
+                        <div class="modal-tags" id="modal-tech-tags">
+                            <!-- Dynamic tags -->
+                        </div>
+                    </div>
+                    <div class="sidebar-group" style="margin-bottom: 0; padding-top: 1rem;">
+                        <a href="" target="_blank" class="modal-action-btn" id="modal-live-link">
+                            <span>معاينة المشروع حياً</span>
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
+
