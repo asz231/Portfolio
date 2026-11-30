@@ -32,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
         heroBg.style.transform = `scale(1.1) translateY(${offset * 0.4}px)`;
     });
 
-    // Form Submission Handling (Direct WhatsApp Integration)
+    // Form Submission Handling (Email via FormSubmit)
     const contactForm = document.getElementById('portfolio-contact');
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = contactForm.querySelector('button');
             const originalText = btn.innerText;
@@ -44,23 +44,48 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = document.getElementById('email').value.trim();
             const message = document.getElementById('message').value.trim();
 
-            const whatsappNumber = '970594048248';
-            const text = `مرحباً آية، لدي طلب مشروع جديد عبر موقعك:\n\nالاسم: ${name}\nالبريد الإلكتروني: ${email}\nتفاصيل المشروع:\n${message}`;
-            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+            btn.innerText = 'جاري الإرسال...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
 
-            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/aya2008zahran@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: `طلب مشروع جديد من ${name}`
+                    })
+                });
 
-            btn.innerText = 'تم فتح واتساب لإرسال الطلب!';
-            btn.style.background = '#25D366';
-            btn.style.color = '#ffffff';
-            contactForm.reset();
+                const result = await response.json();
+                if (!response.ok || result.success === 'false') {
+                    throw new Error(result.message || 'Failed to send');
+                }
 
-            setTimeout(() => {
-                btn.innerText = originalText;
-                btn.style.background = '';
-                btn.style.color = '';
-                btn.style.opacity = '1';
-            }, 3000);
+                btn.innerText = 'تم الإرسال بنجاح!';
+                btn.style.background = '#00f2ff';
+                btn.style.color = '#050505';
+                contactForm.reset();
+            } catch (err) {
+                console.error('Error submitting form:', err);
+                btn.innerText = 'خطأ في الإرسال!';
+                btn.style.background = '#ff4b2b';
+                btn.style.color = '#fff';
+            } finally {
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    btn.style.opacity = '1';
+                    btn.disabled = false;
+                }, 3000);
+            }
         });
     }
 
